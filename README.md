@@ -18,7 +18,8 @@ I created an end-to-end AWS ECS deployment of a memo application, built using a 
 
 ## Architecture
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/7e25cb43-3803-4f98-9987-c292a7bcb06f" />
+<img width="1536" height="1024" alt="image" src="<img width="1022" height="692" alt="909" src="https://github.com/user-attachments/assets/7c961b96-9a7a-4e2b-bd66-07223e2bea81" />
+" />
 
 ### Infrastructure
 
