@@ -14,7 +14,7 @@ on:
     paths:
       - 'Dockerfile'
       - 'app/**'
-      - '.github/workflows/docker.yaml'
+      - '.github/workflows/Docker.yaml'
 
 env:
   AWS_REGION: eu-west-1
@@ -36,6 +36,13 @@ jobs:
 
       - name: Build Docker image
         run: docker build --no-cache -t ${{ env.ECR_REPOSITORY }}:${{ github.sha }} -f Dockerfile .
+
+      - name: Scan Docker image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+          format: table
+          exit-code: '1'
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4

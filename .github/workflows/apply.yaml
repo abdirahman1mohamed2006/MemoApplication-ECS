@@ -15,7 +15,49 @@ permissions:
   id-token: write
 
 jobs:
+  checkov:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Scan Terraform with Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: infra
+          framework: terraform
+          soft_fail: false
+
+  trivy:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Scan Terraform with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: config
+          scan-ref: infra
+          format: table
+          exit-code: '1'
+
+  tflint:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up TFLint
+        uses: terraform-linters/setup-tflint@v6
+        with:
+          tflint_version: v0.64.0
+
+      - name: Lint Terraform
+        run: tflint --chdir=infra --recursive
+
   apply:
+    needs: [checkov, trivy, tflint]
     runs-on: ubuntu-24.04
 
     steps:
@@ -33,4 +75,3 @@ jobs:
          with:
             path: infra
             auto_approve: true
-
